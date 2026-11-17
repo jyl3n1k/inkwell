@@ -123,6 +123,39 @@ for local development; do not commit private environment files.
 
 ## Running the tests
 
+### Automated build check (Workshop 19)
+
+[Build Check](.github/workflows/build-check.yml) runs on pull requests targeting
+`main` and pushes to `main`. A fresh GitHub-hosted Ubuntu runner checks out the
+code, builds `./server` as `inkwell-server:ci`, and inspects that exact image.
+Either a failed build or a missing image fails the job. The workflow has only
+read access to repository contents and does not publish the image.
+
+To repeat the check locally from the repository root:
+
+```bash
+docker build --tag inkwell-server:ci ./server
+docker image inspect inkwell-server:ci --format 'Built {{.Id}} ({{.Architecture}}, {{.Size}} bytes)'
+```
+
+The separate [Security checks](.github/workflows/ci.yml) workflow audits both
+`client/` and `server/` with `npm audit --audit-level=high`. Run that command in
+each directory to reproduce its result. Advisory counts can change over time;
+fix vulnerable dependencies without lowering the threshold. For compatible
+server fixes, update the lockfile in Linux from the repository root:
+
+```bash
+docker run --rm -v "$(pwd)/server":/app -w /app node:22-alpine npm audit fix --package-lock-only
+docker run --rm -v "$(pwd)/server":/app -w /app node:22-alpine npm audit --audit-level=high
+```
+
+Then run `npm ci`, `npx prisma generate`, and `npm test` in `server/` with the
+integration database running, and rebuild the image. Review major upgrades
+separately instead of using `npm audit fix --force`. Follow the pull-request
+process in the SCM policy and confirm both workflows pass before merging.
+For the workshop submission, capture `git log --oneline` after committing and
+include the screenshot with the GitHub workflow results.
+
 ### Server unit and integration tests
 
 Create an isolated integration-test container once (or use
