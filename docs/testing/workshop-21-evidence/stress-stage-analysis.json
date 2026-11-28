@@ -1,0 +1,199 @@
+{
+  "timingNote": "Time buckets use the first one-second VU sample minus one second as the approximate scenario start. Bucket boundaries have about one-second uncertainty.",
+  "stages": [
+    {
+      "secondsApprox": "0-30",
+      "requests": 265,
+      "p95Ms": 279.67,
+      "p99Ms": 685.72
+    },
+    {
+      "secondsApprox": "30-60",
+      "requests": 1481,
+      "p95Ms": 528.13,
+      "p99Ms": 759.32
+    },
+    {
+      "secondsApprox": "60-90",
+      "requests": 2185,
+      "p95Ms": 3716.03,
+      "p99Ms": 4408.59
+    },
+    {
+      "secondsApprox": "90-120",
+      "requests": 1999,
+      "p95Ms": 3883.94,
+      "p99Ms": 4184.21
+    }
+  ],
+  "fiveSecondBuckets": [
+    {
+      "startSecondsApprox": 0,
+      "endSecondsApprox": 5,
+      "requests": 11,
+      "p95Ms": 150.95,
+      "maxVUs": 4
+    },
+    {
+      "startSecondsApprox": 5,
+      "endSecondsApprox": 10,
+      "requests": 24,
+      "p95Ms": 120.83,
+      "maxVUs": 6
+    },
+    {
+      "startSecondsApprox": 10,
+      "endSecondsApprox": 15,
+      "requests": 38,
+      "p95Ms": 184.41,
+      "maxVUs": 9
+    },
+    {
+      "startSecondsApprox": 15,
+      "endSecondsApprox": 20,
+      "requests": 53,
+      "p95Ms": 184.14,
+      "maxVUs": 13
+    },
+    {
+      "startSecondsApprox": 20,
+      "endSecondsApprox": 25,
+      "requests": 65,
+      "p95Ms": 143.38,
+      "maxVUs": 16
+    },
+    {
+      "startSecondsApprox": 25,
+      "endSecondsApprox": 30,
+      "requests": 74,
+      "p95Ms": 666.88,
+      "maxVUs": 19
+    },
+    {
+      "startSecondsApprox": 30,
+      "endSecondsApprox": 35,
+      "requests": 125,
+      "p95Ms": 196.69,
+      "maxVUs": 33
+    },
+    {
+      "startSecondsApprox": 35,
+      "endSecondsApprox": 40,
+      "requests": 164,
+      "p95Ms": 410.47,
+      "maxVUs": 46
+    },
+    {
+      "startSecondsApprox": 40,
+      "endSecondsApprox": 45,
+      "requests": 229,
+      "p95Ms": 376.45,
+      "maxVUs": 59
+    },
+    {
+      "startSecondsApprox": 45,
+      "endSecondsApprox": 50,
+      "requests": 283,
+      "p95Ms": 298.94,
+      "maxVUs": 73
+    },
+    {
+      "startSecondsApprox": 50,
+      "endSecondsApprox": 55,
+      "requests": 337,
+      "p95Ms": 521.79,
+      "maxVUs": 83
+    },
+    {
+      "startSecondsApprox": 55,
+      "endSecondsApprox": 60,
+      "requests": 343,
+      "p95Ms": 716.97,
+      "maxVUs": 99
+    },
+    {
+      "startSecondsApprox": 60,
+      "endSecondsApprox": 65,
+      "requests": 342,
+      "p95Ms": 1024.68,
+      "maxVUs": 133
+    },
+    {
+      "startSecondsApprox": 65,
+      "endSecondsApprox": 70,
+      "requests": 338,
+      "p95Ms": 1267.13,
+      "maxVUs": 159
+    },
+    {
+      "startSecondsApprox": 70,
+      "endSecondsApprox": 75,
+      "requests": 297,
+      "p95Ms": 4484.36,
+      "maxVUs": 199
+    },
+    {
+      "startSecondsApprox": 75,
+      "endSecondsApprox": 80,
+      "requests": 393,
+      "p95Ms": 2405.01,
+      "maxVUs": 233
+    },
+    {
+      "startSecondsApprox": 80,
+      "endSecondsApprox": 85,
+      "requests": 340,
+      "p95Ms": 3782.76,
+      "maxVUs": 266
+    },
+    {
+      "startSecondsApprox": 85,
+      "endSecondsApprox": 90,
+      "requests": 475,
+      "p95Ms": 3406.28,
+      "maxVUs": 299
+    },
+    {
+      "startSecondsApprox": 90,
+      "endSecondsApprox": 95,
+      "requests": 330,
+      "p95Ms": 4189.16,
+      "maxVUs": 299
+    },
+    {
+      "startSecondsApprox": 95,
+      "endSecondsApprox": 100,
+      "requests": 369,
+      "p95Ms": 3889.28,
+      "maxVUs": 268
+    },
+    {
+      "startSecondsApprox": 100,
+      "endSecondsApprox": 105,
+      "requests": 391,
+      "p95Ms": 2881.04,
+      "maxVUs": 229
+    },
+    {
+      "startSecondsApprox": 105,
+      "endSecondsApprox": 110,
+      "requests": 451,
+      "p95Ms": 984.26,
+      "maxVUs": 149
+    },
+    {
+      "startSecondsApprox": 110,
+      "endSecondsApprox": 115,
+      "requests": 331,
+      "p95Ms": 281.55,
+      "maxVUs": 94
+    },
+    {
+      "startSecondsApprox": 115,
+      "endSecondsApprox": 120,
+      "requests": 127,
+      "p95Ms": 167.58,
+      "maxVUs": 49
+    }
+  ]
+}

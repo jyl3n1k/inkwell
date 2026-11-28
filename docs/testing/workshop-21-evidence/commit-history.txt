@@ -1,0 +1,16 @@
+$ git log --oneline -15
+76064a0 chore(cd): add Workshop 21 delivery, monitoring and performance scripts
+4c5fad2 chore(ci): implement full CI pipeline for Workshop 20
+9e74c07 chore(ci): add Workshop 19 Docker build check and refresh server lockfile
+2efeb04 build: support a private CA during container dependency installation
+5bad4bb build: containerize server and add Compose for Workshop 18
+0378f11 docs(process): complete Workshop 17 SCM policy and release documentation
+cf2a77f security: complete Workshop 16 OWASP review and fixes
+180b5f3 security: complete Workshop 15 hardening and pagination safeguards
+a8e9c3e test: complete Workshop 14 E2E and accessibility verification
+d4289c2 test: complete Workshop 13 integration and component tests
+7e00250 test: complete Workshop 12 service tests and search test plan
+6c5022a docs: establish Workshop 11 SQA plan and defect log
+95dc2d2 docs: complete Workshop 10 self-review for US-10 and US-11
+6b5fbd1 chore: add Workshop 10 review process for US-10 and US-11
+b302f3e feat: complete Workshop 9 tagging, search, events, and stats

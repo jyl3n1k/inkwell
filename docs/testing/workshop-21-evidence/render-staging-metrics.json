@@ -1,0 +1,250 @@
+{
+  "cpu": [
+    {
+      "labels": [
+        {
+          "field": "service",
+          "value": "srv-dc52o249v7es738uuuk0"
+        },
+        {
+          "field": "resource",
+          "value": "srv-dc52o249v7es738uuuk0"
+        },
+        {
+          "field": "instance",
+          "value": "srv-dc52o249v7es738uuuk0-k7l4g"
+        }
+      ],
+      "unit": "cpu",
+      "values": [
+        {
+          "timestamp": "2026-11-28T01:20:13Z",
+          "value": 0.1125269
+        },
+        {
+          "timestamp": "2026-11-28T01:20:43Z",
+          "value": 0.0027648
+        },
+        {
+          "timestamp": "2026-11-28T01:21:13Z",
+          "value": 0.00030996668
+        },
+        {
+          "timestamp": "2026-11-28T01:21:43Z",
+          "value": 0.022379067
+        },
+        {
+          "timestamp": "2026-11-28T01:22:13Z",
+          "value": 0.049445033
+        },
+        {
+          "timestamp": "2026-11-28T01:22:43Z",
+          "value": 0.008564733
+        },
+        {
+          "timestamp": "2026-11-28T01:23:13Z",
+          "value": 0.022177266
+        },
+        {
+          "timestamp": "2026-11-28T01:23:43Z",
+          "value": 0.0998654
+        },
+        {
+          "timestamp": "2026-11-28T01:24:13Z",
+          "value": 0.0998654
+        },
+        {
+          "timestamp": "2026-11-28T01:24:43Z",
+          "value": 0.0998654
+        }
+      ]
+    }
+  ],
+  "memory": [
+    {
+      "labels": [
+        {
+          "field": "service",
+          "value": "srv-dc52o249v7es738uuuk0"
+        },
+        {
+          "field": "resource",
+          "value": "srv-dc52o249v7es738uuuk0"
+        },
+        {
+          "field": "instance",
+          "value": "srv-dc52o249v7es738uuuk0-k7l4g"
+        }
+      ],
+      "unit": "bytes",
+      "values": [
+        {
+          "timestamp": "2026-11-28T01:19:43Z",
+          "value": 3088384
+        },
+        {
+          "timestamp": "2026-11-28T01:20:13Z",
+          "value": 71712770
+        },
+        {
+          "timestamp": "2026-11-28T01:20:43Z",
+          "value": 69378050
+        },
+        {
+          "timestamp": "2026-11-28T01:21:13Z",
+          "value": 69648380
+        },
+        {
+          "timestamp": "2026-11-28T01:21:43Z",
+          "value": 94973950
+        },
+        {
+          "timestamp": "2026-11-28T01:22:13Z",
+          "value": 89214980
+        },
+        {
+          "timestamp": "2026-11-28T01:22:43Z",
+          "value": 94646270
+        },
+        {
+          "timestamp": "2026-11-28T01:23:13Z",
+          "value": 98910210
+        },
+        {
+          "timestamp": "2026-11-28T01:23:43Z",
+          "value": 100261890
+        },
+        {
+          "timestamp": "2026-11-28T01:24:13Z",
+          "value": 100261890
+        },
+        {
+          "timestamp": "2026-11-28T01:24:43Z",
+          "value": 100261890
+        }
+      ]
+    }
+  ],
+  "cpu-limit": [
+    {
+      "labels": [
+        {
+          "field": "service",
+          "value": "srv-dc52o249v7es738uuuk0"
+        },
+        {
+          "field": "resource",
+          "value": "srv-dc52o249v7es738uuuk0"
+        },
+        {
+          "field": "instance",
+          "value": "srv-dc52o249v7es738uuuk0-k7l4g"
+        }
+      ],
+      "unit": "cpu",
+      "values": [
+        {
+          "timestamp": "2026-11-28T01:20:13Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:20:43Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:21:13Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:21:43Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:22:13Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:22:43Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:23:13Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:23:43Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:24:13Z",
+          "value": 0.15
+        },
+        {
+          "timestamp": "2026-11-28T01:24:43Z",
+          "value": 0.15
+        }
+      ]
+    }
+  ],
+  "memory-limit": [
+    {
+      "labels": [
+        {
+          "field": "service",
+          "value": "srv-dc52o249v7es738uuuk0"
+        },
+        {
+          "field": "resource",
+          "value": "srv-dc52o249v7es738uuuk0"
+        },
+        {
+          "field": "instance",
+          "value": "srv-dc52o249v7es738uuuk0-k7l4g"
+        }
+      ],
+      "unit": "bytes",
+      "values": [
+        {
+          "timestamp": "2026-11-28T01:20:13Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:20:43Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:21:13Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:21:43Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:22:13Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:22:43Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:23:13Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:23:43Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:24:13Z",
+          "value": 536870900
+        },
+        {
+          "timestamp": "2026-11-28T01:24:43Z",
+          "value": 536870900
+        }
+      ]
+    }
+  ]
+}
