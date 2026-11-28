@@ -123,6 +123,86 @@ for local development; do not commit private environment files.
 
 ## Running the tests
 
+### Automated build check (Workshop 19)
+
+[Build Check](.github/workflows/build-check.yml) runs on pull requests targeting
+`main` and pushes to `main`. A fresh GitHub-hosted Ubuntu runner checks out the
+code, builds `./server` as `inkwell-server:ci`, and inspects that exact image.
+Either a failed build or a missing image fails the job. The workflow has only
+read access to repository contents and does not publish the image.
+
+To repeat the check locally from the repository root:
+
+```bash
+docker build --tag inkwell-server:ci ./server
+docker image inspect inkwell-server:ci --format 'Built {{.Id}} ({{.Architecture}}, {{.Size}} bytes)'
+```
+
+The separate [CI](.github/workflows/ci.yml) workflow audits both
+`client/` and `server/` with `npm audit --audit-level=high`. Run that command in
+each directory to reproduce its result. Advisory counts can change over time;
+fix vulnerable dependencies without lowering the threshold. For compatible
+server fixes, update the lockfile in Linux from the repository root:
+
+```bash
+docker run --rm -v "$(pwd)/server":/app -w /app node:22-alpine npm audit fix --package-lock-only
+docker run --rm -v "$(pwd)/server":/app -w /app node:22-alpine npm audit --audit-level=high
+```
+
+Then run `npm ci`, `npx prisma generate`, and `npm test` in `server/` with the
+integration database running, and rebuild the image. Review major upgrades
+separately instead of using `npm audit fix --force`. Follow the pull-request
+process in the SCM policy and confirm both workflows pass before merging.
+For the workshop submission, capture `git log --oneline` after committing and
+include the screenshot with the GitHub workflow results.
+
+### Complete CI pipeline (Workshop 20)
+
+[CI](.github/workflows/ci.yml) runs on pull requests targeting `main` and pushes
+to `main`. Its jobs are:
+
+- `dependency-audit`: audit both lockfiles at the unchanged high-severity threshold.
+- `server-tests`: start PostgreSQL, generate Prisma, apply migrations, and run
+  Jest unit/integration tests with coverage uploaded as `coverage-report`.
+- `client-tests`: install from the lockfile, run component tests, and build the
+  production bundle.
+- `e2e-tests`: after server and client tests pass, run Chromium publishing tests
+  at three viewport sizes and the accessibility scan against a separate fresh
+  database. Failed runs upload the HTML report and traces.
+- `prepare-deployment-artifact`: after all four jobs pass on a push to `main`,
+  build and publish `ghcr.io/<lowercase-owner>/inkwell-server:<commit-sha>` using
+  the job's `GITHUB_TOKEN`. It is skipped on pull requests and does not deploy.
+
+CI creates throwaway `.env.test` and `.env.e2e` files with independent random token
+secrets. It needs no repository secrets for testing. Only the registry job has
+package-write permission. The separate Workshop 19 Build Check continues to run.
+
+To reproduce the browser job after configuring and migrating the E2E database:
+
+```bash
+npx playwright install --with-deps chromium
+npx playwright test --project=chromium
+```
+
+The publishing tests share one registration and log in once per viewport, keeping
+the Chromium run within the five-request authentication budget. Run each browser
+project separately with a fresh API process to avoid accumulating that budget
+across browsers; production rate limits remain enabled.
+
+The client lockfile is maintained in Debian Linux with Node 22. To refresh it
+without replacing local `node_modules`:
+
+```bash
+docker run --rm -v "$(pwd)/client":/app -w /app node:22 npm install --package-lock-only
+docker run --rm -v "$(pwd)/client":/app -w /app node:22 npx -y npm@11 audit fix --package-lock-only
+```
+
+Validate both workflows with `actionlint`. After publishing the branch, confirm
+the PR checks, configure the required protection rule, and verify a deliberately
+failing temporary PR cannot merge; see [CI enforcement](docs/process/SCM-POLICY.md#ci-enforcement-workshop-20).
+The GitHub-only checks and commit-history screenshot are submission steps, not
+results established by a local test run.
+
 ### Server unit and integration tests
 
 Create an isolated integration-test container once (or use
@@ -144,7 +224,7 @@ DATABASE_URL="postgresql://inkwell:inkwell@localhost:55433/inkwell_test" npx pri
 npm test
 ```
 
-Expected: 15 passing tests in 3 Jest suites. Integration tests delete fixture data
+Expected: 42 passing tests in 6 Jest suites. Integration tests delete fixture data
 only in `inkwell_test`. The separate `server/test` file uses Node's test runner
 and is not discovered by Jest.
 
@@ -158,7 +238,7 @@ npm test
 npm run build
 ```
 
-Expected: 1 passing component test and a successful production build.
+Expected: 2 passing component tests and a successful production build.
 
 ### Browser E2E and accessibility tests
 
@@ -180,13 +260,16 @@ cd server
 DATABASE_URL="postgresql://inkwell:inkwell@localhost:55434/inkwell_e2e" npx prisma migrate deploy
 cd ..
 npx playwright install --with-deps
-npm run test:e2e
+npm run test:e2e -- --project=chromium
+npm run test:e2e -- --project=firefox
+npm run test:e2e -- --project=webkit
 ```
 
 Playwright starts and stops its own API (4001) and client (5174); leave those ports
 free. It does not reuse development servers. The suite runs the same publishing
 journey at mobile, tablet, and desktop viewport sizes in Chromium, Firefox, and
 WebKit, plus a feed accessibility scan in each browser: **12 tests total**.
+Run projects separately as shown so each gets a fresh API authentication budget.
 One worker runs the tests sequentially to limit local browser memory usage.
 Accounts and titles use unique IDs, so repeat runs do not collide. E2E data stays
 in `inkwell_e2e`; these tests never reset the development or integration database.

@@ -1,24 +1,31 @@
 import { randomUUID } from "node:crypto";
 import { test, expect, devices } from "@playwright/test";
 
+test.describe.configure({ mode: "default" });
+
 const viewports = [
   { name: "mobile", viewport: devices["iPhone 13"].viewport },
   { name: "tablet", viewport: { width: 768, height: 1024 } },
   { name: "desktop", viewport: { width: 1280, height: 800 } },
 ];
 
+const email = `e2e-${randomUUID()}@example.com`;
+
+test.beforeAll(async ({ request }) => {
+  // One registration plus three logins stays within the shared five-request budget.
+  const registered = await request.post("/api/auth/register", {
+    data: { email, displayName: "E2E Tester", password: "correcthorse" },
+  });
+  expect(registered.status()).toBe(201);
+});
+
 for (const { name, viewport } of viewports) {
   test.describe(`publish flow - ${name}`, () => {
     test.use({ viewport });
 
-    test("a registered user can log in, publish, and browse", async ({ page, request }) => {
+    test("a registered user can log in, publish, and browse", async ({ page }) => {
       const runId = randomUUID();
-      const email = `e2e-${name}-${runId}@example.com`;
       const title = `Hello from ${name} (${runId})`;
-      const registered = await request.post("/api/auth/register", {
-        data: { email, displayName: "E2E Tester", password: "correcthorse" },
-      });
-      expect(registered.status()).toBe(201);
 
       await page.goto("/login");
       await expect(page.getByRole("heading", { level: 1, name: "Log In" })).toBeVisible();

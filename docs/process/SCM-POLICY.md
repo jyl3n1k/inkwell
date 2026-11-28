@@ -8,7 +8,8 @@ Inkwell uses GitHub Flow to support the course's one-lecture, one-increment pace
 - All work happens on short-lived branches named `<type>/<short-description>`,
   such as `feature/tag-search` or `fix/author-id-spoofing`.
 - Contributors merge branches through pull requests that require all automated
-  tests to pass and at least one reviewer to approve the change.
+  checks to pass and a reviewer to approve when one is available. Solo developers
+  use zero required approvals because authors cannot approve their own requests.
 - Contributors keep changes small, update branches frequently, and delete
   branches after merging them.
 
@@ -62,3 +63,41 @@ git tag --list
 
 Release tags identify permanent snapshots; do not move an existing release tag.
 For Workshop 17, include a screenshot of `git log --oneline` after committing.
+
+## CI Enforcement (Workshop 20)
+
+The required protection rule for `main` is:
+
+- Require pull requests; disallow direct pushes.
+- Require `dependency-audit`, `server-tests`, `client-tests`, `e2e-tests`, and
+  `docker-build` to pass.
+- Require branches to be up to date with `main` before merging.
+- Apply the rule to administrators and disallow bypassing it.
+- Use zero required approvals for solo development.
+
+The workflow files implement the checks. Branch protection is a separate GitHub
+setting: this document does not establish that the remote rule is enabled.
+After the first complete CI run reports all five check names, apply the rule in
+Settings > Branches or with the authenticated GitHub CLI:
+
+```bash
+gh api --method PUT repos/OWNER/REPO/branches/main/protection --input - <<'JSON'
+{
+  "required_status_checks": {
+    "strict": true,
+    "contexts": ["dependency-audit", "server-tests", "client-tests", "e2e-tests", "docker-build"]
+  },
+  "enforce_admins": true,
+  "required_pull_request_reviews": { "required_approving_review_count": 0 },
+  "restrictions": null
+}
+JSON
+```
+
+Replace `OWNER/REPO` with the actual repository. Verify enforcement with a
+temporary pull request that deliberately changes a passing unit-test expectation
+to an incorrect value. Confirm `server-tests` fails, E2E is skipped, and merging
+is blocked. Close that pull request without merging and delete its branch. Never
+merge the intentionally failing test. A required check stuck at "Expected" needs
+its workflow triggers and YAML checked; validate both workflow files with
+`actionlint` before changing protection settings.
