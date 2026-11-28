@@ -5,6 +5,29 @@ Workshop 21 adds continuous delivery for the Inkwell API: successful CI on
 production. Render hosts the React client separately. Hosted verification remains
 pending until the Render resources and GitHub settings below exist.
 
+## Hosted setup progress
+
+Verified on November 27, 2026:
+
+- [Prerequisite PR 3](https://github.com/jyl3n1k/inkwell/pull/3) merged after all
+  five checks passed. A targeted override updates Prisma's Effect dependency to
+  patched version 3.22.1; the high-severity audit threshold is unchanged.
+- [Main CI](https://github.com/jyl3n1k/inkwell/actions/runs/46091699202) passed
+  server, client, and browser tests, audits, and published
+  `ghcr.io/jyl3n1k/inkwell-server:1fc502c9ab3b534247bbec50aec104d62385a86e`.
+- [Bootstrap PR 4](https://github.com/jyl3n1k/inkwell/pull/4) merged after all
+  checks passed. The Blueprint pins both APIs to that published image.
+- Render CLI 2.39.0 authenticated to **My Workspace**; the required
+  `ghcr-read-packages` registry credential exists. Platform-aware Blueprint
+  validation passed with a plan for the two APIs and one database.
+- GitHub staging and production environments exist. Production requires the
+  repository owner as reviewer. Main branch protection requires all five checks,
+  an up-to-date pull request, and applies to administrators.
+
+Resource creation, hook/URL configuration, and deployment verification are
+pending. The Render CLI and public API cannot create a new Blueprint; its initial
+creation uses the Dashboard. Subsequent monitoring uses authenticated CLI/API.
+
 ## Repository deliverables
 
 | Deliverable | File | Behavior |
@@ -35,14 +58,12 @@ unchanged by this increment.
 
 ## Bootstrap Render and GitHub
 
-1. Publish the Workshop 20 CI changes through a pull request and wait for a
-   successful **CI push on main**, including `prepare-deployment-artifact`.
-   At preparation time, remote main was `2efeb04698b075d1af51971ce140050b8bd90084`
-   and had no qualifying CI image-publishing run. A successful older
-   **Security checks** run does not supply the required artifact.
-2. Copy that green main commit's full SHA. Replace **both** `BOOTSTRAP_SHA`
-   markers in `render.yaml` with it through a pull request. The image repository
-   is `ghcr.io/jyl3n1k/inkwell-server`; do not use `latest` or rebuild during CD.
+1. Confirm a successful **CI push on main**, including
+   `prepare-deployment-artifact`. The verified initial publication is recorded
+   above. An older **Security checks** run does not supply the required artifact.
+2. For a future rebootstrap, choose a green main image SHA and update both image
+   tags through a pull request. The image repository is
+   `ghcr.io/jyl3n1k/inkwell-server`; do not use `latest` or rebuild during CD.
 3. Create a GitHub classic PAT with only `read:packages`. In Render Workspace
    Settings, add registry credential `ghcr-read-packages`, username `jyl3n1k`,
    and the PAT. Store it only in Render.

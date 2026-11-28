@@ -210,12 +210,13 @@ Blueprint, automatic staging deployment after CI, manual production image
 promotion, hourly uptime checks, client static-site rewrites, and k6 experiments.
 CD deploys the existing SHA-tagged GHCR image without rebuilding it.
 
-Before applying `render.yaml`, replace both `BOOTSTRAP_SHA` markers with a
-successful CI push-to-main image tag and create the Render registry credential.
-Configure the staging/production GitHub environments, their separate
-`RENDER_DEPLOY_HOOK` secrets, and repository variables `STAGING_URL` and
-`PRODUCTION_URL` before merging the delivery workflows. Hosted verification
-requires creating these resources; the Blueprint is not yet bootstrapped.
+`render.yaml` pins the bootstrap image to the successful Workshop 19/20 main CI
+publication, `1fc502c9ab3b534247bbec50aec104d62385a86e`. Render's
+`ghcr-read-packages` registry credential and GitHub staging/production
+environments are configured. Set their separate `RENDER_DEPLOY_HOOK` secrets
+and repository variables `STAGING_URL` and `PRODUCTION_URL` after creating the
+Render resources, before merging the delivery workflows. See the runbook for
+the current deployment evidence.
 
 The load test uses 20 users for 30 seconds after a health warm-up; its measured
 feed P95 target is below 500 ms with no failed requests. Staging records its
