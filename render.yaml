@@ -1,13 +1,12 @@
-# Replace BOOTSTRAP_SHA with a full SHA whose CI push-to-main run published
-# ghcr.io/jyl3n1k/inkwell-server:<sha>. No qualifying run exists yet.
-# Create the ghcr-read-packages credential in Render before applying this file.
+# Bootstrap image from the Workshop 19/20 main CI publication.
+# CD selects subsequent SHA tags without rebuilding.
 services:
   - type: web
     name: inkwell-staging
     runtime: image
     plan: free
     image:
-      url: ghcr.io/jyl3n1k/inkwell-server:BOOTSTRAP_SHA
+      url: ghcr.io/jyl3n1k/inkwell-server:1fc502c9ab3b534247bbec50aec104d62385a86e
       creds:
         fromRegistryCreds:
           name: ghcr-read-packages
@@ -28,7 +27,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/jyl3n1k/inkwell-server:BOOTSTRAP_SHA
+      url: ghcr.io/jyl3n1k/inkwell-server:1fc502c9ab3b534247bbec50aec104d62385a86e
       creds:
         fromRegistryCreds:
           name: ghcr-read-packages
