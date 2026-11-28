@@ -21,6 +21,11 @@
     "pino": "^10.4.0",
     "prisma": "^7.10.0"
   },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
+  },
   "private": true,
   "type": "module",
   "engines": {
