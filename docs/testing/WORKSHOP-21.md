@@ -1,0 +1,165 @@
+# Workshop 21 delivery and verification
+
+Workshop 21 adds continuous delivery for the Inkwell API: successful CI on
+`main` triggers staging, and a person promotes a staging-verified SHA to
+production. Render hosts the React client separately. Hosted verification remains
+pending until the Render resources and GitHub settings below exist.
+
+## Repository deliverables
+
+| Deliverable | File | Behavior |
+| --- | --- | --- |
+| Server infrastructure | `render.yaml` | Two image-backed free web services, one shared database, independent generated token secrets |
+| Automatic staging | `.github/workflows/cd-staging.yml` | Successful CI push on main, exact SHA image, health and feed smoke tests, informational load test, result summary |
+| Manual production | `.github/workflows/cd-production.yml` | Required full lowercase SHA input, production environment, exact image promotion, smoke tests |
+| Continuous monitoring | `.github/workflows/uptime-check.yml` | Hourly health request, 120-second timeout, two retries, manual test trigger |
+| Expected traffic | `load-tests/feed.k6.js` | 20 users for 30 seconds, one-second think time, health warm-up, feed P95 below 500 ms and zero failed checks/requests |
+| Stress experiment | `load-tests/feed-stress.k6.js` | Four 30-second ramps to 20, 100, 300, then zero users; no pass/fail threshold |
+| Stress findings | `docs/quality/STRESS-TEST-RESULTS.md` | Execution status and required measurement record |
+
+## Local verification
+
+Checked on November 27, 2026:
+
+- `actionlint` 1.7.12 validates all five GitHub Actions workflows successfully.
+- `render.yaml` passes Render's published JSON Schema using Python `jsonschema`.
+  Schema validation does not establish that a registry image or account exists.
+- `k6 inspect` 2.4.0 parses both scripts and confirms the intended load profile,
+  latency/error thresholds, and stress stages.
+- `git diff --check` passes.
+
+Docker Desktop's engine was unavailable, and the automatic execution review
+rejected launching Docker Desktop. No application load/stress measurements or
+hosted deployment results are claimed. Application code and dependencies are
+unchanged by this increment.
+
+## Bootstrap Render and GitHub
+
+1. Publish the Workshop 20 CI changes through a pull request and wait for a
+   successful **CI push on main**, including `prepare-deployment-artifact`.
+   At preparation time, remote main was `2efeb04698b075d1af51971ce140050b8bd90084`
+   and had no qualifying CI image-publishing run. A successful older
+   **Security checks** run does not supply the required artifact.
+2. Copy that green main commit's full SHA. Replace **both** `BOOTSTRAP_SHA`
+   markers in `render.yaml` with it through a pull request. The image repository
+   is `ghcr.io/jyl3n1k/inkwell-server`; do not use `latest` or rebuild during CD.
+3. Create a GitHub classic PAT with only `read:packages`. In Render Workspace
+   Settings, add registry credential `ghcr-read-packages`, username `jyl3n1k`,
+   and the PAT. Store it only in Render.
+4. In Render, select **New > Blueprint**, connect this repository's `main`,
+   review the free resources, and create `inkwell-staging`,
+   `inkwell-production`, and `inkwell-db`. The container entrypoint applies
+   committed migrations at startup.
+5. Copy the actual staging and production URLs from Render; names may have
+   generated suffixes. Create repository Actions variables `STAGING_URL` and
+   `PRODUCTION_URL` without trailing slashes.
+6. Create GitHub environments `staging` and `production`. In each environment,
+   add secret `RENDER_DEPLOY_HOOK` using that service's deploy hook. Configure
+   production's required reviewer if supported by the account. Do not require
+   approval for staging. The production workflow always requires a manual
+   dispatch, even where an additional reviewer gate is unavailable.
+7. Merge the CD workflows only after these settings exist. Their `workflow_run`
+   trigger and schedule activate from the default branch. The next successful
+   CI push on main starts **Deploy to Staging** automatically.
+
+Do not paste PATs or hook URLs into the repository, issues, or screenshots.
+
+## Verify server delivery
+
+1. In Actions, confirm **CI** completes its image-publishing job, followed by
+   **Deploy to Staging**. Check the deployment image tag matches the CI run SHA.
+2. In Render, confirm that exact new deployment is **Live**. Health polling can
+   answer from the previous version during deployment; a green smoke test alone
+   does not prove the newly requested image is live.
+3. Verify `/api/health` returns `{"status":"ok","service":"inkwell-api"}`
+   and `/api/posts?page=1` returns a successful JSON response. The feed check
+   exercises the database; health alone does not.
+4. Review the informational load-test output. Its failure does not fail staging.
+   Copy the full SHA from the staging summary only after confirming Render's
+   matching deployment is Live and smoke tests pass.
+5. Run **Deploy to Production** manually with that SHA in `confirm_sha`.
+   Complete the production environment approval, if configured, and confirm
+   Render's matching deployment is Live plus both smoke tests pass.
+6. Manually run **Staging Uptime Check** and confirm success. Later runs occur
+   hourly; GitHub failure notifications provide the workshop's uptime alert.
+
+Production promotion trusts the operator to select a staging-verified SHA;
+the workflow checks its format, not its deployment history. Both services share
+data and migrations. Use backward-compatible migrations because production can
+still run older code when staging migrates the shared database. Free database
+expiry requires recreation or an upgrade; this is a course deployment.
+
+## Deploy and verify the client
+
+In Render, create a separate **Static Site** from this repository's `main`:
+
+| Setting | Value |
+| --- | --- |
+| Name | `inkwell-client` |
+| Root directory | `client` |
+| Build command | `npm ci && npm run build` |
+| Publish directory | `dist` (or `client/dist` if the field is repository-relative) |
+| Environment variable | `NODE_VERSION=22` |
+| Auto deploy | On Commit |
+
+Add these rewrites in order, substituting the actual staging hostname:
+
+| Source | Destination | Action |
+| --- | --- | --- |
+| `/api/*` | `https://YOUR-STAGING-HOST/api/*` | Rewrite |
+| `/*` | `/index.html` | Rewrite |
+
+Register a fresh test account through the staging API, then open the static site,
+log in, publish a post, and confirm it appears in the feed. Refresh `/write` and
+`/login` directly to verify SPA routing. Check `/api/health` on the static site's
+hostname to verify API proxying. No CORS change is needed for this same-origin
+setup. This client targets staging and rebuilds on commits independently of CI.
+
+## Run performance experiments
+
+With Docker Desktop running, start the local Compose stack from the repository
+root with `docker compose up --build -d`. Use the existing private `.env`.
+
+PowerShell:
+
+```powershell
+Get-Content -Raw load-tests/feed.k6.js | docker run --rm -i -e BASE_URL=http://host.docker.internal:3000 grafana/k6:latest run -
+Get-Content -Raw load-tests/feed-stress.k6.js | docker run --rm -i -e BASE_URL=http://host.docker.internal:3000 grafana/k6:latest run -
+```
+
+Git Bash, macOS, or Linux:
+
+```bash
+docker run --rm -i -e BASE_URL=http://host.docker.internal:3000 grafana/k6:latest run - < load-tests/feed.k6.js
+docker run --rm -i -e BASE_URL=http://host.docker.internal:3000 grafana/k6:latest run - < load-tests/feed-stress.k6.js
+```
+
+On Linux, also pass `--add-host=host.docker.internal:host-gateway`. To test staging,
+replace the target with its actual HTTPS URL. Never stress production. With k6
+installed directly, set `BASE_URL` and run `k6 run load-tests/feed.k6.js` or
+`k6 run load-tests/feed-stress.k6.js`.
+
+For the stress experiment, save time-series measurements with `--out json=...`
+or inspect the live output alongside Render metrics. Record when errors first
+appear and the active user count, plus P95/P99, error rate, and recovery behavior
+in the stress findings. Do not infer a database/server bottleneck from aggregate
+latency alone. A run without failures establishes only a tested lower bound.
+
+## Submission evidence
+
+- Commit the increment and push the workshop branch; use a PR for main.
+- Include the commit-history image accompanying this increment. It captures
+  actual `git log --oneline` output rendered in a browser; the text transcript
+  is stored alongside it.
+- After hosted setup, capture successful CI, staging, manual production, and
+  uptime runs; show image SHA consistency and the informational load output.
+- Capture the client feed, a newly published post, and a successful deep-route
+  refresh. Finish the measured stress-results record.
+
+## Platform references
+
+The image credential and resource fields follow the
+[Render Blueprint specification](https://render.com/docs/blueprint-spec).
+Deploy hooks select a prebuilt image via `imgURL`; the image path must match the
+service's configured repository, as described in
+[Render deploy hooks](https://render.com/docs/deploy-hooks).

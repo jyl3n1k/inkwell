@@ -203,6 +203,26 @@ failing temporary PR cannot merge; see [CI enforcement](docs/process/SCM-POLICY.
 The GitHub-only checks and commit-history screenshot are submission steps, not
 results established by a local test run.
 
+### Continuous delivery and monitoring (Workshop 21)
+
+[The Workshop 21 runbook](docs/testing/WORKSHOP-21.md) covers the Render
+Blueprint, automatic staging deployment after CI, manual production image
+promotion, hourly uptime checks, client static-site rewrites, and k6 experiments.
+CD deploys the existing SHA-tagged GHCR image without rebuilding it.
+
+Before applying `render.yaml`, replace both `BOOTSTRAP_SHA` markers with a
+successful CI push-to-main image tag and create the Render registry credential.
+Configure the staging/production GitHub environments, their separate
+`RENDER_DEPLOY_HOOK` secrets, and repository variables `STAGING_URL` and
+`PRODUCTION_URL` before merging the delivery workflows. Hosted verification
+requires creating these resources; the Blueprint is not yet bootstrapped.
+
+The load test uses 20 users for 30 seconds after a health warm-up; its measured
+feed P95 target is below 500 ms with no failed requests. Staging records its
+result without blocking deployment. The separate stress test ramps to 300 users
+and must target local or staging infrastructure only. Record actual findings in
+[stress test results](docs/quality/STRESS-TEST-RESULTS.md).
+
 ### Server unit and integration tests
 
 Create an isolated integration-test container once (or use
