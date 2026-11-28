@@ -2,8 +2,9 @@
 
 Workshop 21 adds continuous delivery for the Inkwell API: successful CI on
 `main` triggers staging, and a person promotes a staging-verified SHA to
-production. Render hosts the React client separately. Hosted verification remains
-pending until the Render resources and GitHub settings below exist.
+production. Render hosts the React client separately. The infrastructure,
+client journey, and performance experiments are verified below; workflow-based
+release verification follows after this delivery increment merges.
 
 ## Hosted setup progress
 
@@ -24,9 +25,27 @@ Verified on November 27, 2026:
   repository owner as reviewer. Main branch protection requires all five checks,
   an up-to-date pull request, and applies to administrators.
 
-Resource creation, hook/URL configuration, and deployment verification are
-pending. The Render CLI and public API cannot create a new Blueprint; its initial
-creation uses the Dashboard. Subsequent monitoring uses authenticated CLI/API.
+- Blueprint `Inkwell` created the shared free database and both APIs. Both initial
+  deploys are Live with image digest
+  `sha256:d4e3b43274a6cc942fd6c1914e2948d9ab53fb939ce3a9ff2e59b9a7df79b972`.
+- Staging: <https://inkwell-staging-hfrz.onrender.com>.
+  Production: <https://inkwell-production-tc6w.onrender.com>.
+  Both health endpoints and database-backed feed requests passed.
+- Both `RENDER_DEPLOY_HOOK` environment secrets and the repository URL variables
+  are saved in GitHub. Secret values are not included in the evidence.
+- Client: <https://inkwell-client-2hlr.onrender.com>, deployed from `main` with
+  Node 22, the client build, and the two ordered rewrites described below.
+  [Browser verification](workshop-21-evidence/client-verification.json) passed
+  health proxying, registration, login, publishing, feed updates, and refreshes
+  of `/write` and `/login`. Production sees the same post through the shared DB.
+- The expected-traffic test passed with 524 feed requests, zero failures, and
+  P95 484.42 ms. The [stress experiment](../quality/STRESS-TEST-RESULTS.md) completed
+  5,930 requests without errors, but P95 rose to 3.70 seconds under the ramp.
+
+Automatic staging, manually promoted production, and the uptime workflow must
+be verified after this PR merges. The Render CLI and public API cannot create
+a new Blueprint; its initial creation used the Dashboard. Subsequent monitoring
+uses authenticated CLI/API.
 
 ## Repository deliverables
 
@@ -51,10 +70,9 @@ Checked on November 27, 2026:
   latency/error thresholds, and stress stages.
 - `git diff --check` passes.
 
-Docker Desktop's engine was unavailable, and the automatic execution review
-rejected launching Docker Desktop. No application load/stress measurements or
-hosted deployment results are claimed. Application code and dependencies are
-unchanged by this increment.
+Docker Desktop's engine was unavailable, so the measured load/stress experiments
+used native k6 against hosted staging. Server application code is unchanged;
+the dependency override described above fixes the CI audit failure.
 
 ## Bootstrap Render and GitHub
 
