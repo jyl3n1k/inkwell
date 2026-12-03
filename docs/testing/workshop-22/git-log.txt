@@ -1,0 +1,12 @@
+0c8e4d8 feat(accounts): registration, logout and feed authors; protect public auth responses
+b85f549 Merge pull request #2 from jyl3n1k/chore/workshop-21-delivery
+4877fbe docs(workshop): record live client verification and measured performance
+039da5e docs(cd): record verified CI publication and Render bootstrap
+eb6660f Merge remote-tracking branch 'origin/main' into chore/workshop-21-delivery
+a0dce17 Merge pull request #4 from jyl3n1k/chore/workshop-21-render-bootstrap
+f8cc1dc chore(cd): bootstrap Render infrastructure with main image SHA
+1fc502c Merge pull request #3 from jyl3n1k/chore/workshop-19-20-prerequisites
+cd5dc63 security(deps): patch Effect vulnerability blocking delivery CI
+6002c54 security(deps): patch Effect vulnerability blocking delivery CI
+327bc79 docs(workshop): capture Workshop 21 commit history evidence
+76064a0 chore(cd): add Workshop 21 delivery, monitoring and performance scripts
