@@ -75,12 +75,29 @@ lint, CI, or production rate-limit setting was weakened. The original service al
 excluded passwordHash but still returned email; this increment removes that remaining
 private field and uses the shared DTO rather than claiming an unfixed hash leak.
 
+### CI audit remediation
+
+The first PR audit discovered a newly disclosed critical cross-spawn advisory
+([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)) and high
+React Router advisories. Existing compatible lockfile entries were updated to
+cross-spawn 7.1.2 in both projects and React Router/DOM 7.18.7 in the client (including
+its cookie-parser patch). No new dependency was added and no audit check was weakened.
+Both `npm audit --audit-level=high` commands now exit successfully: client reports zero
+vulnerabilities; server retains 18 moderate findings in the Jest/glob/minimatch tooling
+tree, with zero high/critical findings. Those moderate findings remain disclosed rather
+than forcing a broad/breaking test-framework change into this increment.
+
+Local npm needed the workstation's existing trusted CA bundle for registry access;
+TLS verification remained enabled. CI uses its normal certificate configuration.
+
 Raw targeted evidence (test-fixture data only; no real tokens/passwords):
 
 - [Privacy regression before fix](workshop-22/auth-privacy-before.txt)
 - [Missing-import mutation](workshop-22/logger-mutation.txt)
 - [Restored import](workshop-22/logger-restored.txt)
 - [Actual HTTP response summary](workshop-22/auth-response-check.json)
+- [Server audit](workshop-22/server-audit.json)
+- [Client audit](workshop-22/client-audit.json)
 
 ## Commit-history screenshot
 

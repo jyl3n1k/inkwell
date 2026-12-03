@@ -8,6 +8,8 @@
 - Added account/privacy/route regression tests and a rate-limit-safe UI journey that
   preserves mobile, tablet, and desktop publication coverage.
 - Added CLAUDE.md and Workshop 22 review/verification evidence, disclosing Codex use.
+- Updated compatible cross-spawn and React Router lockfile entries to address
+  new critical/high audit findings without weakening the existing audit gate.
 
 ## [0.5.0] - 2026-11-07
 
