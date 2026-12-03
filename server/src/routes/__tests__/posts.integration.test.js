@@ -30,6 +30,7 @@ test("full flow: register, publish, and browse", async () => {
 
   expect(registered.status).toBe(201);
   expect(registered.body.accessToken).toEqual(expect.any(String));
+  expect(registered.body.user).toEqual({ id: expect.any(String), displayName: "Alice" });
 
   const published = await request(app)
     .post("/api/posts")
@@ -88,11 +89,10 @@ test("exercise: registration and login work together", async () => {
 
   expect(loggedIn.status).toBe(200);
   expect(loggedIn.body.user).toEqual(
-    expect.objectContaining({
+    {
       id: registered.body.user.id,
-      email: registration.email,
       displayName: registration.displayName,
-    }),
+    },
   );
   expect(loggedIn.body.accessToken).toEqual(expect.any(String));
   expect(loggedIn.body.accessToken.length).toBeGreaterThan(0);
@@ -109,6 +109,16 @@ test("exercise: registration and login work together", async () => {
 
   expect(published.status).toBe(201);
   expect(published.body.authorId).toBe(registered.body.user.id);
+});
+
+test("wrong password returns a safe 401 instead of a logger crash", async () => {
+  await request(app).post("/api/auth/register").send(registration);
+  const response = await request(app).post("/api/auth/login")
+    .send({ email: registration.email, password: "wrongpassword" });
+  expect(response.status).toBe(401);
+  expect(response.body).toEqual({ error: {
+    code: "INVALID_CREDENTIALS", message: "Invalid email or password.",
+  } });
 });
 
 

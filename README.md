@@ -1,5 +1,12 @@
 # Inkwell
 
+## Workshop 22 accounts increment
+
+Register at `/register`, sign in, publish at `/write`, and read authors and dates in
+the feed. Navigation updates immediately on login/logout; expired publishing sessions
+return to login. Auth user responses and stored users contain only `id` and `displayName`.
+See [Workshop 22 verification and AI disclosure](docs/testing/WORKSHOP-22.md).
+
 Inkwell is a Medium-like blog publishing platform developed incrementally throughout CS 415/515.
 
 ## Getting Started
