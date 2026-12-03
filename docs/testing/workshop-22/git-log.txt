@@ -1,3 +1,5 @@
+4ecaef8 security(deps): patch cross-spawn and router audit findings
+1f0b080 docs(workshop22): capture committed history screenshot
 0c8e4d8 feat(accounts): registration, logout and feed authors; protect public auth responses
 b85f549 Merge pull request #2 from jyl3n1k/chore/workshop-21-delivery
 4877fbe docs(workshop): record live client verification and measured performance
@@ -8,5 +10,3 @@ f8cc1dc chore(cd): bootstrap Render infrastructure with main image SHA
 1fc502c Merge pull request #3 from jyl3n1k/chore/workshop-19-20-prerequisites
 cd5dc63 security(deps): patch Effect vulnerability blocking delivery CI
 6002c54 security(deps): patch Effect vulnerability blocking delivery CI
-327bc79 docs(workshop): capture Workshop 21 commit history evidence
-76064a0 chore(cd): add Workshop 21 delivery, monitoring and performance scripts
