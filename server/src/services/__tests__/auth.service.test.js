@@ -38,6 +38,7 @@ beforeEach(() => {
     id: "u1",
     email: validInput.email,
     displayName: validInput.displayName,
+    passwordHash: "private-hash",
   });
   mockTokenService.issueTokens.mockReturnValue({
     accessToken: "fake-access",
@@ -50,7 +51,6 @@ describe("AuthService.register", () => {
     await expect(AuthService.register(validInput)).resolves.toEqual({
       user: {
         id: "u1",
-        email: validInput.email,
         displayName: validInput.displayName,
       },
       accessToken: "fake-access",
@@ -95,6 +95,17 @@ describe("AuthService.register", () => {
 });
 
 describe("AuthService.login security logging", () => {
+  test("successful login returns only the public user fields", async () => {
+    const bcrypt = (await import("bcrypt")).default;
+    mockUserRepository.findByEmail.mockResolvedValue({
+      id: "u1", displayName: "Alice", email: validInput.email,
+      passwordHash: await bcrypt.hash(validInput.password, 4),
+      isVerified: false,
+    });
+    const result = await AuthService.login(validInput);
+    expect(result.user).toEqual({ id: "u1", displayName: "Alice" });
+    expect(result.accessToken).toBe("fake-access");
+  });
   test.each([false, true])("logs failed login when user exists: %s", async (exists) => {
     const { logger } = await import("../../lib/logger.js");
     const bcrypt = (await import("bcrypt")).default;

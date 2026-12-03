@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { getToken } from "../lib/auth";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useAuth } from "../lib/auth-context";
 
 export function PostEditor() {
   const [status, setStatus] = useState("idle");
@@ -8,6 +8,7 @@ export function PostEditor() {
   const [body, setBody] = useState("");
   const [errorMessage, setErrorMessage] = useState(null);
   const navigate = useNavigate();
+  const { user, token, signOut } = useAuth();
 
   async function handlePublish(event) {
     event.preventDefault();
@@ -19,10 +20,15 @@ export function PostEditor() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${getToken()}`,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ title, body }),
       });
+      if (response.status === 401) {
+        signOut();
+        navigate("/login", { replace: true });
+        return;
+      }
       if (!response.ok) {
         const data = await response.json();
         throw new Error(data.error?.message || "Publishing failed.");
@@ -33,6 +39,8 @@ export function PostEditor() {
       setStatus("editing");
     }
   }
+
+  if (!user) return <Navigate to="/login" replace />;
 
   return (
     <section aria-labelledby="editor-heading">

@@ -1,0 +1,48 @@
+
+> inkwell-server@0.1.0 test
+> node --experimental-vm-modules --env-file=.env.test node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/services/__tests__/auth.service.test.js --testNamePattern=logs failed login
+
+(node:3304) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL src/services/__tests__/auth.service.test.js
+  ● AuthService.login security logging › logs failed login when user exists: false
+
+    expect(received).rejects.toBeInstanceOf(expected)
+
+    Expected constructor: InvalidCredentialsError
+    Received constructor: ReferenceError
+
+      115 |     try {
+      116 |       await expect(AuthService.login({ email: validInput.email, password: "wrongpassword" }))
+    > 117 |         .rejects.toBeInstanceOf(InvalidCredentialsError);
+          |                  ^
+      118 |       expect(log).toHaveBeenCalledWith(
+      119 |         { event: "auth.login.failed", email: validInput.email }, "Failed login attempt",
+      120 |       );
+
+      at Object.toBeInstanceOf (node_modules/expect/build/index.js:2155:20)
+      at toBeInstanceOf (src/services/__tests__/auth.service.test.js:117:18)
+
+  ● AuthService.login security logging › logs failed login when user exists: true
+
+    expect(received).rejects.toBeInstanceOf(expected)
+
+    Expected constructor: InvalidCredentialsError
+    Received constructor: ReferenceError
+
+      115 |     try {
+      116 |       await expect(AuthService.login({ email: validInput.email, password: "wrongpassword" }))
+    > 117 |         .rejects.toBeInstanceOf(InvalidCredentialsError);
+          |                  ^
+      118 |       expect(log).toHaveBeenCalledWith(
+      119 |         { event: "auth.login.failed", email: validInput.email }, "Failed login attempt",
+      120 |       );
+
+      at Object.toBeInstanceOf (node_modules/expect/build/index.js:2155:20)
+      at toBeInstanceOf (src/services/__tests__/auth.service.test.js:117:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 7 skipped, 9 total
+Snapshots:   0 total
+Time:        4.416 s, estimated 5 s
+Ran all test suites within paths "src/services/__tests__/auth.service.test.js".

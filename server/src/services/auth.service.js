@@ -1,5 +1,6 @@
 import { logger } from "../lib/logger.js";
 import bcrypt from "bcrypt";
+import { toPublicUser } from "../dto/user.dto.js";
 import { UserRepository } from "../repositories/user.repository.js";
 import {
   assertNonEmpty,
@@ -51,11 +52,7 @@ export const AuthService = {
     const tokens = TokenService.issueTokens(user);
 
     return {
-      user: {
-        id: user.id,
-        email: user.email,
-        displayName: user.displayName
-      },
+      user: toPublicUser(user),
       ...tokens
     };
   },
@@ -71,11 +68,7 @@ export const AuthService = {
     const tokens = TokenService.issueTokens(user);
 
     return {
-      user: {
-        id: user.id,
-        email: user.email,
-        displayName: user.displayName
-      },
+      user: toPublicUser(user),
       ...tokens
     };
   }

@@ -1,0 +1,69 @@
+
+> inkwell-server@0.1.0 test
+> node --experimental-vm-modules --env-file=.env.test node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/services/__tests__/auth.service.test.js
+
+npm.cmd : (node:40844) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+At line:2 char:74
++ ... | Out-Null; npm.cmd test --prefix server -- --runTestsByPath src/serv ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:40844) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL src/services/__tests__/auth.service.test.js
+  ● AuthService.register › creates a user and returns tokens for valid input
+
+    expect(received).resolves.toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Object {
+        "accessToken": "fake-access",
+        "refreshToken": "fake-refresh",
+        "user": Object {
+          "displayName": "Alice",
+    +     "email": "alice@example.com",
+          "id": "u1",
+        },
+      }
+
+      49 | describe("AuthService.register", () => {
+      50 |   test("creates a user and returns tokens for valid input", async () => {
+    > 51 |     await expect(AuthService.register(validInput)).resolves.toEqual({
+         |                                                             ^
+      52 |       user: {
+      53 |         id: "u1",
+      54 |         displayName: validInput.displayName,
+
+      at Object.toEqual (node_modules/expect/build/index.js:2140:20)
+      at Object.toEqual (src/services/__tests__/auth.service.test.js:51:61)
+
+  ● AuthService.login security logging › successful login returns only the public user fields
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Object {
+        "displayName": "Alice",
+    +   "email": "alice@example.com",
+        "id": "u1",
+      }
+
+      104 |     });
+      105 |     const result = await AuthService.login(validInput);
+    > 106 |     expect(result.user).toEqual({ id: "u1", displayName: "Alice" });
+          |                         ^
+      107 |     expect(result.accessToken).toBe("fake-access");
+      108 |   });
+      109 |   test.each([false, true])("logs failed login when user exists: %s", async (exists) => {
+
+      at Object.toEqual (src/services/__tests__/auth.service.test.js:106:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 7 passed, 9 total
+Snapshots:   0 total
+Time:        1.735 s, estimated 4 s
+Ran all test suites within paths "src/services/__tests__/auth.service.test.js".

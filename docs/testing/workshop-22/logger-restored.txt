@@ -1,0 +1,11 @@
+
+> inkwell-server@0.1.0 test
+> node --experimental-vm-modules --env-file=.env.test node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/services/__tests__/auth.service.test.js --testNamePattern=logs failed login
+
+(node:15124) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       7 skipped, 2 passed, 9 total
+Snapshots:   0 total
+Time:        454.167 s
+Ran all test suites within paths "src/services/__tests__/auth.service.test.js".

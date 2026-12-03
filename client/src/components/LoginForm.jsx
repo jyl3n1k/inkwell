@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { saveToken } from "../lib/auth";
+import { useAuth } from "../lib/auth-context";
 
 export function LoginForm() {
   const [status, setStatus] = useState("idle");
@@ -8,6 +8,7 @@ export function LoginForm() {
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState(null);
   const navigate = useNavigate();
+  const { signIn } = useAuth();
 
   async function handleLogin(event) {
     event.preventDefault();
@@ -24,7 +25,7 @@ export function LoginForm() {
       if (!response.ok) {
         throw new Error(data.error?.message || "Login failed.");
       }
-      saveToken(data.accessToken);
+      signIn(data);
       navigate("/");
     } catch (error) {
       setErrorMessage(error.message || "Something went wrong. Please try again.");

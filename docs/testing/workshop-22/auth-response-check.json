@@ -1,0 +1,38 @@
+[
+  {
+    "endpoint": "/api/auth/register",
+    "status": 201,
+    "user": {
+      "id": "1f3bd6ed-a94a-43bf-b52e-0cc109419086",
+      "displayName": "Workshop 22"
+    },
+    "userFields": [
+      "displayName",
+      "id"
+    ],
+    "tokenFieldsPresent": true
+  },
+  {
+    "endpoint": "/api/auth/login",
+    "status": 200,
+    "user": {
+      "id": "1f3bd6ed-a94a-43bf-b52e-0cc109419086",
+      "displayName": "Workshop 22"
+    },
+    "userFields": [
+      "displayName",
+      "id"
+    ],
+    "tokenFieldsPresent": true
+  },
+  {
+    "endpoint": "/api/auth/login (wrong password)",
+    "status": 401,
+    "body": {
+      "error": {
+        "code": "INVALID_CREDENTIALS",
+        "message": "Invalid email or password."
+      }
+    }
+  }
+]
